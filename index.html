@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>黑太阳岛 · 小火刺的世界</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🌋</text></svg>">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<!-- 蜡笔"抖动线"滤镜：三帧不同噪声循环，让画像在呼吸 -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wob0"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+    <filter id="wob1"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+    <filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  </defs>
+</svg>
+
+<!-- 标题 -->
+<section id="title" class="screen active">
+  <div class="cover"></div>
+  <h1>黑太阳岛 · <span>小火刺</span>的世界</h1>
+  <p>一幅蜡笔画，一个会呼吸的世界（建议打开声音 🔊）</p>
+  <button class="btn" id="startBtn">✨ 让画活过来</button>
+</section>
+
+<!-- 第 0 章：原画活过来 -->
+<section id="live" class="screen">
+  <div class="chapterTag">第 0 页 · 画醒了</div>
+  <div class="navbar">
+    <button class="iconbtn" data-act="voice" title="朗读开关">🔊</button>
+    <button class="iconbtn" data-act="home" title="回到开头">🏠</button>
+  </div>
+  <div class="stageWrap">
+    <div class="stage" id="stage">
+      <img class="layer wobble" src="img/layer_volcano.png" alt="">
+      <canvas class="layer hairCanvas wobble" width="600" height="464"></canvas>
+      <div class="sunWrap layer">
+        <div class="sunGlow"></div>
+        <img class="wobble" src="img/layer_sun.png" alt="">
+        <div class="eyes sunEyes">
+          <div class="eye blink" style="left:502px;top:52px;width:22px;height:26px"><i></i></div>
+          <div class="eye blink" style="left:545px;top:50px;width:24px;height:28px"><i></i></div>
+        </div>
+      </div>
+      <div class="creature layer">
+        <img class="tail wobble" src="img/layer_tail.png" alt="">
+        <img class="legsB wobble" src="img/layer_legsB.png" alt="">
+        <img class="legsA wobble" src="img/layer_legsA.png" alt="">
+        <img class="body wobble" src="img/layer_body.png?v=3" alt="">
+        <div class="headWrap">
+          <img class="wobble" src="img/layer_head.png?v=3" alt="">
+          <div class="eyes creatureEyes on">
+            <div class="eye blink" style="left:508px;top:262px;width:17px;height:19px"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <canvas class="fx" width="1000" height="760"></canvas>
+      <img class="orig layer" src="img/original.webp" alt="">
+      <div class="hit" data-hit="volcano" style="left:140px;top:0;width:200px;height:250px"></div>
+      <div class="hit" data-hit="sun" style="left:455px;top:0;width:145px;height:165px"></div>
+      <div class="hit" data-hit="creature" style="left:225px;top:225px;width:355px;height:239px"></div>
+      <div class="hit" data-hit="creature" style="left:25px;top:205px;width:200px;height:130px"></div>
+      <div class="hint" data-for="volcano" style="left:300px;top:150px">👆</div>
+      <div class="hint" data-for="sun" style="left:440px;top:120px">👆</div>
+      <div class="hint" data-for="creature" style="left:400px;top:400px">👆</div>
+    </div>
+  </div>
+  <div class="captionRow">
+    <button class="btn nextBtn" id="liveNext">翻开故事 ➜</button>
+    <div class="caption" id="liveCaption"></div>
+  </div>
+</section>
+
+<!-- 故事章节 -->
+<section id="story" class="screen">
+  <div class="chapterTag" id="storyTag">第 1 页</div>
+  <div class="navbar">
+    <button class="iconbtn" data-act="prev" title="上一页">◀</button>
+    <button class="iconbtn" data-act="voice" title="朗读开关">🔊</button>
+    <button class="iconbtn" data-act="home" title="回到开头">🏠</button>
+  </div>
+  <div class="frame" id="frame">
+    <div class="kb" id="kb">
+      <div class="pic wobble" id="pic"></div>
+      <canvas id="storyFx"></canvas>
+    </div>
+    <div class="flash" id="flash"></div>
+  </div>
+  <div class="captionRow">
+    <button class="btn nextBtn" id="storyNext">下一页 ➜</button>
+    <div class="caption" id="storyCaption"></div>
+  </div>
+</section>
+
+<!-- 结尾菜单 -->
+<section id="menu" class="screen">
+  <h2>🌋 这个世界，是你画出来的！</h2>
+  <p>小火刺、火山奶奶和黑太阳都在等你。<br>你想先做什么？</p>
+  <div class="row">
+    <button class="btn" data-go="play">🏝️ 去岛上玩</button>
+    <button class="btn dark" data-go="draw">🖍️ 画一个新朋友</button>
+    <button class="btn brown" data-go="atlas">📖 黑太阳岛图鉴</button>
+  </div>
+  <div class="row">
+    <button class="btn dark" data-go="live">🔁 再看一遍</button>
+  </div>
+</section>
+
+<!-- 图鉴 -->
+<section id="atlas" class="screen">
+  <div class="navbar"><button class="iconbtn" data-go="menu" title="返回">↩</button></div>
+  <h2>📖 黑太阳岛图鉴</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- 画个新朋友 -->
+<section id="draw" class="screen">
+  <div class="navbar"><button class="iconbtn" data-go="menu" title="返回">↩</button></div>
+  <h2>🖍️ 给小火刺画一个新朋友吧！</h2>
+  <div class="pad"><canvas id="drawCanvas"></canvas></div>
+  <div class="palette" id="palette"></div>
+  <div class="row" style="display:flex;gap:14px">
+    <button class="btn dark" id="clearBtn">🧽 擦掉重画</button>
+    <button class="btn" id="aliveBtn">✨ 让它活过来！</button>
+  </div>
+</section>
+
+<!-- 岛上乐园 -->
+<section id="play" class="screen">
+  <div class="chapterTag playBanner">🏝️ 黑太阳岛乐园</div>
+  <div class="world" id="world">
+    <div class="bg wobble" style="background-image:url(img/playground.jpg)"></div>
+    <canvas id="playFx"></canvas>
+  </div>
+  <div class="navbar">
+    <button class="iconbtn" data-act="voice" title="朗读开关">🔊</button>
+    <button class="iconbtn" data-go="menu" title="返回">↩</button>
+  </div>
+  <div class="toolbar">
+    <button class="btn" id="eruptBtn">🌋 火山喷发</button>
+    <button class="btn dark" id="sunBtn">🌑 叫醒黑太阳</button>
+    <button class="btn brown" data-go="draw">🖍️ 再画一个朋友</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="app.js?v=5"></script>
+</body>
+</html>
